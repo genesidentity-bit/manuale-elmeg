@@ -1,0 +1,13 @@
+{
+  "name": "Brand",
+  "title": "manuale di identità visiva",
+  "primary": "#CF102D",
+  "sidebar": "#ebebeb",
+  "sidebarText": "#000000",
+  "font": "Montserrat",
+  "logo": "",
+  "logoNegative": "",
+  "homeBg": "colore",
+  "secondary": "",
+  "coverStyle": "pieno"
+}

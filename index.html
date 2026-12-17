@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manuale di identità visiva</title>
+<meta name="claude:search" content="Template riutilizzabile di manuale di identità visiva online, su una pagina unica. Barra laterale con logo e capitoli A–E, copertine di capitolo a tutta altezza, tavole con immagine a sinistra e testo a destra, link di download. Nome, colori, font, logo, immagini e file si gestiscono da un pannello CMS collegato a GitHub.">
+<script>
+/* Il sito legge i contenuti da content/brand.json e content/manual.json.
+   Si modificano da Pages CMS (pagescms.org): nessun codice da toccare. */
+</script>
+<style>
+:root{color-scheme:light;--primary:#CF102D;--side-bg:#000;--side-ink:#fff;--side:320px;--font:system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:#000;font:16px/1.25 var(--font);overflow-x:clip}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.side{position:fixed;inset:0 auto 0 0;width:var(--side);background:var(--side-bg);color:var(--side-ink);display:flex;flex-direction:column;padding:56px 36px 36px;z-index:20;overflow-y:auto}
+.logo{display:flex;align-items:center;gap:10px;font-size:40px;line-height:1}
+.logo img,.logo svg{max-height:60px;max-width:100%;width:auto}
+.nav{margin:auto 0;padding:40px 0}
+.nav>a,.nav summary{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:600;text-transform:uppercase;padding:12px 0;cursor:pointer;list-style:none;line-height:1.2}
+.nav summary::-webkit-details-marker{display:none}
+.nav summary::after{content:"+";font-weight:400}
+.nav details[open] summary::after{content:"–"}
+.nav ul{list-style:none;margin:0 0 8px;padding:0 0 0 2px}
+.nav li a{display:block;font-size:12px;padding:5px 0}
+/* voci non attive: bianco retinato; voce attiva: rossa piena */
+.nav>a,.nav summary,.nav li a{color:var(--side-ink);opacity:.4;transition:opacity .2s,color .2s}
+.nav>a:hover,.nav summary:hover,.nav li a:hover{opacity:1}
+.nav a:hover,.nav summary:hover,.nav .on,.nav details.on>summary{color:var(--primary);opacity:1}
+.nav li a,.nav details>summary{position:relative}
+.nav li a.on::before,.nav details.on>summary::before{content:"";position:absolute;left:-18px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--primary)}
+.side small{font-size:13px}
+.bar{display:none}
+@media(max-width:1000px){
+.side{transform:translateX(-100%);transition:transform .25s;width:min(86vw,340px);padding:28px}
+.side.open{transform:none}
+.bar{display:flex;position:sticky;top:0;z-index:30;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--side-bg);color:var(--side-ink)}
+.bar .logo{font-size:26px}.bar .logo img,.bar .logo svg{max-height:38px}
+.bar button{width:44px;height:44px;border:0;background:none;color:inherit;font-size:26px;cursor:pointer}}
+</style>
+<header class="bar">
+  <a class="logo" href="#home" data-logo="neg"></a>
+  <button id="burger" aria-label="Apri il menu" aria-expanded="false">☰</button>
+</header>
+<aside class="side" id="side">
+  <a class="logo" href="#home" data-logo="neg"></a>
+  <nav class="nav" id="nav"></nav>
+  <small id="sideTitle">Manuale di identità visiva</small>
+</aside>
+
+<style>
+main{margin-left:var(--side)}
+@media(max-width:1000px){main{margin-left:0}}
+/* home: fondo, logo e testi scelti nel brand */
+.home{min-height:100vh;display:grid;place-items:center;position:relative;padding:40px;background:var(--home-bg,#fff) var(--home-img,none) center/cover no-repeat;color:var(--home-ink,#000)}
+.home .hmid{text-align:center;display:flex;flex-direction:column;align-items:center}
+.home .logo{font-size:clamp(56px,9vw,120px)}
+.home .logo img,.home .logo svg{max-height:clamp(80px,14vw,170px);max-width:min(80vw,600px)}
+[data-hl=piccolo] .home .logo{font-size:clamp(40px,6vw,80px)}[data-hl=piccolo] .home .logo img{max-height:clamp(50px,8vw,100px)}
+[data-hl=grande] .home .logo{font-size:clamp(70px,13vw,170px)}[data-hl=grande] .home .logo img{max-height:clamp(120px,22vw,280px);max-width:min(85vw,800px)}
+.home .hcorner{position:absolute;top:56px;right:clamp(24px,10vw,170px);max-width:11em}
+.home .hcorner p{margin:0;font-size:22px;line-height:1.3}
+.home .hcorner .hs{font-size:15px;opacity:.75;margin-top:8px}
+.home .hintro{max-width:34em;font-size:16px;line-height:1.5;margin:36px 0 0}
+.home .hintro:empty,.home .hs:empty{display:none}
+/* copertine dei capitoli: stile scelto nel brand (pieno, disco, immagine) */
+.cover{min-height:100vh;position:relative;overflow:hidden;display:flex;align-items:center;padding:0 clamp(24px,7vw,100px);color:#fff}
+.cover h2{position:relative;font-size:36px;line-height:42px;font-weight:400;margin:0;white-space:nowrap}
+[data-cover=pieno] .cover{background:var(--primary)}
+
+[data-cover=disco] .cover::before{content:"";position:absolute;width:min(130vh,95vw);aspect-ratio:1;border-radius:50%;background:var(--primary);left:calc(-1 * min(30vh,22vw));top:50%;transform:translateY(-50%)}
+[data-cover=immagine] .cover{background:#f2f2f2 var(--cover-img,none) center/cover no-repeat;color:var(--cover-ink,#fff)}
+@media(max-width:1000px){.cover{min-height:70vh;margin-right:0!important}[data-cover=disco] .cover::before{width:130vw;left:-45vw}.home .hcorner{position:static;text-align:center;margin:24px auto 0;max-width:none}}
+.mark{display:inline-grid;place-items:center;flex:none;width:1.25em;height:1.25em;aspect-ratio:1;border-radius:50%;background:var(--primary);color:#fff;font-weight:700;font-size:.9em;line-height:1}
+/* logo provvisorio (senza file caricato): nome su una riga, ridotto se lungo */
+.logo .ph{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.side .logo .ph{font-size:min(1em,calc(190px / var(--len,6) * 1.6))}
+.home .logo .ph{font-size:min(1em,calc(48vw / var(--len,6) * 1.6))}
+</style>
+<main>
+<section class="home" id="home">
+  <div class="hmid"><span class="logo" data-logo="home"></span><p class="hintro" id="homeIntro"></p></div>
+  <div class="hcorner"><p id="homeTitle"></p><p class="hs" id="homeSub"></p></div>
+</section>
+
+<style>
+.sec{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) 31%;gap:9%;align-items:center;padding:60px 6% 60px 60px}
+.sec.dark{background:#000;color:#fff}.sec.primary{background:var(--primary);color:#fff}.sec.secondary{background:var(--secondary,#888);color:var(--sec-ink,#fff)}
+.sec h3{font-size:36px;line-height:42px;font-weight:400;margin:0 0 22px}
+.sec p{font-size:16px;line-height:20px;margin:0 0 16px}
+.spec{margin:0 0 16px;font-size:14px;line-height:18px}
+.spec dt{font-weight:700}.spec dd{margin:0 0 12px}
+.dl{display:inline-flex;align-items:center;gap:6px;color:var(--primary);font-size:14px;text-transform:uppercase;margin-top:12px;min-height:44px}
+.dl svg{width:26px;height:26px}
+.dl{gap:10px}.dl:hover{text-decoration:underline;text-underline-offset:4px}
+.sec.primary .dl,.sec.secondary .dl{color:inherit}
+.art{display:grid;place-items:center;min-height:60vh}
+.art img{max-width:100%;max-height:75vh}
+.art img.shadow{box-shadow:0 2px 4px rgb(0 0 0/.06),0 12px 32px rgb(0 0 0/.12)}
+.tav{width:min(100%,520px);aspect-ratio:4/3;border:1px dashed #cfcfcf;display:grid;place-items:center;text-align:center;color:#9a9a9a;font-size:13px;line-height:1.4}
+.dark .tav{border-color:#444}.primary .tav{border-color:#ffffff80;color:#fff}.secondary .tav{border-color:currentColor;color:inherit;opacity:.6}
+.tav b{display:block;font-size:28px;font-weight:400;opacity:.5}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:16px;width:min(100%,560px)}
+.sw div{font-size:12px;line-height:16px}
+.sw i{display:block;aspect-ratio:1;margin-bottom:8px;border:1px solid #e5e5e5}
+.sw b{display:block;font-size:13px}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:28px 32px;width:min(100%,560px)}
+.vals b{display:block;font-size:22px;font-weight:400;color:var(--primary);margin-bottom:4px}
+.vals span{font-size:14px;line-height:18px}
+.big{font-size:clamp(36px,5vw,64px);color:var(--primary);line-height:1.05}
+.stype{font-size:clamp(28px,3.4vw,48px);line-height:1.3;text-align:center}
+.stype small{display:block;font-size:14px;opacity:.75}
+.list{width:min(100%,420px)}
+.list p{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e5e5e5;margin:0}
+.foot{padding:40px 60px;font-size:13px;color:#777}
+@media(max-width:1000px){.sec{grid-template-columns:minmax(0,1fr);gap:28px;padding:56px 20px;min-height:auto}.art{min-height:auto;order:2}}
+.dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;z-index:15}
+.dots a{width:28px;height:28px;display:grid;place-items:center}
+.dots a i{width:10px;height:10px;border-radius:50%;border:1.5px solid #000;transition:transform .25s,background .25s,border-color .25s}
+.dots a.on i{background:var(--primary);border-color:var(--primary);transform:scale(1.3)}
+.dots a:hover i{border-color:var(--primary)}
+.dots a span{position:absolute;right:34px;white-space:nowrap;font-size:12px;background:#000;color:#fff;padding:4px 10px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s}
+.dots a:hover span,.dots a:focus-visible span{opacity:1}
+.dots.inv a i{border-color:#fff}.dots.inv a.on i{background:#fff;border-color:#fff}
+@media(max-width:1000px){.dots{display:none}}
+</style>
+<div id="chapters"></div>
+<footer class="foot" id="foot"></footer>
+<nav class="dots" id="dots" aria-label="Capitoli"></nav>
+</main>
+
+<script>
+{
+const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* testo: **grassetto**, *corsivo*, a capo */
+const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/gs,"<strong>$1</strong>").replace(/(^|[^*])\*(?!\s)(.+?)\*(?!\*)/gs,"$1<em>$2</em>").replace(/\n/g,"<br>");
+const cloud = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5a4 4 0 0 1-.5 8.5"/><path d="M12 14v8m-3-3 3 3 3-3"/></svg>`;
+const fontURL = f => "https://fonts.googleapis.com/css2?family="+encodeURIComponent(f).replace(/%20/g,"+")+":ital,wght@0,400;0,600;0,700;1,400&display=swap";
+const loadFont = f => { if(!f) return; const l=document.createElement("link"); l.rel="stylesheet"; l.href=fontURL(f); document.head.appendChild(l); };
+
+async function start(){
+ if (window.__preview) return;
+ let B, D;
+ try {
+  [B, D] = await Promise.all(["content/brand.json","content/manual.json"].map(u=>fetch(u,{cache:"no-store"}).then(r=>{if(!r.ok)throw r.status;return r.json()})));
+ } catch(e) {
+  if (window.__preview) return;
+  document.getElementById("chapters").innerHTML = `<p style="padding:60px">Contenuti non trovati (content/brand.json, content/manual.json). Apri il sito da GitHub Pages o da un server locale, non con doppio clic sul file.</p>`;
+  return;
+ }
+ render(B,D,true);
+}
+
+/* Anteprima dal pannello: il pannello invia brand, tavole e immagini non ancora pubblicate */
+window.__media = {};
+const media = p => window.__media[p] || p;
+addEventListener("message", e=>{
+ const m = e.data||{};
+ if (m.type!=="manuale-preview") return;
+ window.__preview = true; window.__media = m.media||{};
+ render(m.brand, m.manual, false);
+ if (m.goto) { const el=document.getElementById(m.goto); if(el){document.documentElement.style.scrollBehavior="auto";scrollTo(0,el.getBoundingClientRect().top+scrollY-(document.querySelector(".bar")?.offsetHeight||0));document.documentElement.style.scrollBehavior="";} }
+});
+if (new URLSearchParams(location.search).has("preview")) { window.__preview = true; parent.postMessage({type:"manuale-ready"},"*"); }
+
+function render(B,D,first){
+ const r=document.documentElement.style;
+ r.setProperty("--primary",B.primary||"#000");r.setProperty("--side-bg",B.sidebar||"#000");r.setProperty("--side-ink",B.sidebarText||"#fff");
+ { const h=(B.secondary||"").replace("#",""), ok=/^[0-9a-f]{6}$/i.test(h); r.setProperty("--secondary", ok?"#"+h:"#888"); const L=ok?[0,2,4].map(i=>{const c=parseInt(h.substr(i,2),16)/255;return c<=.03928?c/12.92:((c+.055)/1.055)**2.4}).reduce((a,c,i)=>a+c*[.2126,.7152,.0722][i],0):0; const ink=L>.4?"nero":"bianco"; r.setProperty("--sec-ink", ink==="nero"?"#000":"#fff"); document.body.dataset.sink=ink; }
+ r.setProperty("--font",`"${B.font||"Montserrat"}",system-ui,sans-serif`);
+ document.body.dataset.cover = B.coverStyle || "pieno";
+ r.setProperty("--cover-img", B.coverImage ? `url("${media(B.coverImage)}")` : "none");
+ r.setProperty("--cover-ink", B.coverText==="nero" ? "#000" : "#fff");
+ document.body.dataset.cink = B.coverText==="nero" ? "nero" : "bianco";
+ loadFont(B.font||"Montserrat");
+ const name = B.name||"Brand";
+ const logoHTML = src => src ? `<img src="${esc(media(src))}" alt="${esc(name)}">` : `<span class="ph" style="--len:${name.length}">${esc(name.toLowerCase())}</span><span class="mark">${esc(name[0].toUpperCase())}</span>`;
+ document.title = `${name} · Manuale di identità visiva`;
+ document.querySelectorAll('[data-logo="pos"]').forEach(e=>e.innerHTML=logoHTML(B.logo));
+ document.querySelectorAll('[data-logo="neg"]').forEach(e=>e.innerHTML=logoHTML(B.logoNegative||B.logo));
+ document.getElementById("homeTitle").textContent = B.title||"";
+ document.querySelectorAll('[data-logo="home"]').forEach(e=>e.innerHTML=B.homeLogo==="nessuno"?"":logoHTML(B.homeLogo==="negativo"?(B.logoNegative||B.logo):B.logo));
+ document.getElementById("homeSub").textContent = B.homeSubtitle||"";
+ /* facoltativo: titolo della home allineato a un punto dell'immagine di fondo (homeTitleAt = [x, y, larghezza, altezza, "left"|"right"] in pixel dell'immagine; con right, x è il bordo destro) */
+ window.__titleAt = (B.homeBg==="immagine" && Array.isArray(B.homeTitleAt)) ? B.homeTitleAt : null; placeHomeTitle();
+ document.getElementById("homeIntro").innerHTML = B.homeIntro ? fmt(B.homeIntro) : "";
+ document.body.dataset.hl = B.homeLogoSize||"medio";
+ const hb = B.homeBg||"bianco";
+ r.setProperty("--home-bg", {colore:"var(--primary)",nero:"#000",immagine:"#f2f2f2"}[hb]||"#fff");
+ r.setProperty("--home-img", hb==="immagine"&&B.homeImage ? `url("${media(B.homeImage)}")` : "none");
+ r.setProperty("--home-ink", hb==="immagine" ? (B.homeText==="bianco"?"#fff":"#000") : (hb==="bianco"?"#000":"#fff"));
+ document.getElementById("foot").textContent = `${name} · Manuale di identità visiva · Uso interno. Usare sempre i file originali.`;
+
+ // numerazione automatica: A.01, A.02…
+ D.forEach(c=>(c.tavole||[]).forEach((t,i)=>{t.code=c.letter+String(i+1).padStart(2,"0")}));
+ const lab = c => c[0]+"."+c.slice(1);
+ const isDL = c => /^download$/i.test(c.title);
+
+ document.getElementById("nav").innerHTML = `<a href="#home" data-id="home">Home</a>` + D.map(c=> isDL(c)
+  ? `<a href="#chap-${esc(c.letter)}" data-id="chap-${esc(c.letter)}">${esc(c.title)}</a>`
+  : `<details data-k="${esc(c.letter)}"><summary>${esc(c.letter)}. ${esc(c.title)}</summary><ul>${(c.tavole||[]).map(t=>`<li><a href="#${t.code}" data-id="${t.code}">${lab(t.code)} ${esc(t.title)}</a></li>`).join("")}</ul></details>`).join("");
+
+ const art = t => {
+  if (t.image) return `<img${t.shadow?' class="shadow"':""} src="${esc(media(t.image))}" alt="${esc(lab(t.code)+" "+t.title)}" loading="lazy">`;
+  if (t.colors?.length) return `<div class="sw">${t.colors.map(c=>`<div><i style="background:${esc(c.hex)}"></i><b>${esc(c.name)}</b>${esc(c.hex)}<br>${esc(c.values)}</div>`).join("")}</div>`;
+  if (t.font) { loadFont(t.font); return `<div class="stype" style="font-family:'${esc(t.font)}',sans-serif">Aa Bb Cc Dd Ee Ff<br>0123456789<small>${esc(t.font)}</small></div>`; }
+  return `<div class="tav"><div><b>${lab(t.code)}</b>${esc(t.title)}<br>tavola da inserire</div></div>`;
+ };
+ const bgc = {nero:"dark",colore:"primary",secondario:"secondary"};
+ const block = t => `<article class="sec ${bgc[t.background]||""}" id="${t.code}">
+   <div class="art">${art(t)}</div>
+   <div><h3>${lab(t.code)} ${esc(t.title)}</h3>
+   ${t.text?`<p>${fmt(t.text)}</p>`:""}
+   ${t.specs?.length?`<dl class="spec">${t.specs.map(s=>`<dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd>`).join("")}</dl>`:""}
+   ${t.download?`<a class="dl" href="${esc(t.download)}" download>${cloud}Download</a>`:""}
+   </div></article>`;
+
+ document.getElementById("chapters").innerHTML = D.map(c=>`<section id="chap-${esc(c.letter)}">
+  <div class="cover"><h2>${isDL(c)?"":esc(c.letter)+". "}${esc(c.title)}</h2></div>
+  ${c.intro?`<article class="sec"><div class="art"></div><div><p>${fmt(c.intro)}</p></div></article>`:""}
+  ${(c.tavole||[]).map(block).join("")}</section>`).join("");
+
+ // clic sul nome del capitolo: apre il sottomenu e porta alla copertina
+ document.querySelectorAll(".nav details>summary").forEach(sm=>sm.addEventListener("click",e=>{
+  e.preventDefault();
+  const d=sm.parentElement;
+  document.querySelectorAll(".nav details").forEach(x=>{if(x!==d)x.open=false});
+  d.open=true;
+  window.animTo?.(document.getElementById("chap-"+d.dataset.k));
+  history.replaceState(null,"","#chap-"+d.dataset.k);
+ }));
+ const links = [...document.querySelectorAll(".nav li a,.nav>a")], dets=[...document.querySelectorAll(".nav details")];
+ const io = new IntersectionObserver(es=>{es.forEach(en=>{if(!en.isIntersecting)return;const id=en.target.id;links.forEach(l=>l.classList.toggle("on",l.dataset.id===id));dets.forEach(d=>d.classList.toggle("on",id.startsWith(d.dataset.k)||id==="chap-"+d.dataset.k))})},{rootMargin:"-45% 0px -50% 0px"});
+ document.querySelectorAll(".home,.sec[id],section[id^=chap]").forEach(s=>io.observe(s));
+ const dotsEl = document.getElementById("dots");
+ const targets = [["home","Home"], ...D.map(c=>["chap-"+c.letter, (isDL(c)?"":c.letter+". ")+c.title])];
+ dotsEl.innerHTML = targets.map(([id,l])=>`<a href="#${esc(id)}" data-t="${esc(id)}"><i></i><span>${esc(l)}</span></a>`).join("");
+ const dots=[...dotsEl.querySelectorAll("a")], secs=targets.map(([id])=>document.getElementById(id));
+ const upd=()=>{const y=scrollY+innerHeight/2;let k=0;secs.forEach((e,i)=>{if(e&&e.offsetTop<=y)k=i});dots.forEach((d,i)=>d.classList.toggle("on",i===k));
+  const mid=innerHeight/2, el=[...document.querySelectorAll(".cover,.sec")].find(x=>{const r=x.getBoundingClientRect();return r.top<=mid&&r.bottom>=mid}), inv=el&&(el.matches(".sec.secondary")&&document.body.dataset.sink==="bianco"||el.matches(".sec.dark,.sec.primary,[data-cover=pieno] .cover,[data-cover=immagine][data-cink=bianco] .cover"));dotsEl.classList.toggle("inv",!!inv)};
+ addEventListener("scroll",upd,{passive:true});upd();
+ if (first && location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+
+const side = document.getElementById("side"), burger = document.getElementById("burger");
+burger.addEventListener("click",()=>{const o=side.classList.toggle("open");burger.setAttribute("aria-expanded",o)});
+side.addEventListener("click",e=>{if(e.target.closest("a")){side.classList.remove("open");burger.setAttribute("aria-expanded",false)}});
+function placeHomeTitle(){
+ const h=document.querySelector(".home"), c=h&&h.querySelector(".hcorner"); if(!c) return;
+ const t=window.__titleAt;
+ if(!t || matchMedia("(max-width:1000px)").matches){ c.style.left=c.style.top=c.style.right=c.style.maxWidth=c.style.textAlign=""; return; }
+ const [x,y,iw,ih,al]=t, W=h.clientWidth, H=h.clientHeight, sc=Math.max(W/iw,H/ih), px=(W-iw*sc)/2+x*sc;
+ Object.assign(c.style, al==="right"
+  ? {right:(W-px)+"px", left:"auto", top:((H-ih*sc)/2+y*sc)+"px", maxWidth:"none", textAlign:"right"}
+  : {left:px+"px", right:"auto", top:((H-ih*sc)/2+y*sc)+"px", maxWidth:"none", textAlign:"left"});
+}
+addEventListener("resize", placeHomeTitle);
+start();
+
+/* Clic su menu, pallini e logo: scorrimento animato di 1,5 s con partenza e arrivo morbidi */
+(()=>{
+ const still = matchMedia("(prefers-reduced-motion:reduce)");
+ const ease = x => x<.5 ? 4*x*x*x : 1-Math.pow(-2*x+2,3)/2;
+ window.animTo = (el, dur=1500) => {
+  if (!el) return;
+  const from = scrollY, to = el.getBoundingClientRect().top + scrollY - (document.querySelector(".bar")?.offsetHeight||0), d = still.matches ? 0 : dur;
+  const root = document.documentElement; root.style.scrollBehavior = "auto"; window.animBusy = true;
+  const t0 = performance.now();
+  const step = now => {
+   const k = d ? Math.min(1,(now-t0)/d) : 1;
+   scrollTo(0, from + (to-from)*ease(k));
+   if (k<1) requestAnimationFrame(step);
+   else { root.style.scrollBehavior = ""; setTimeout(()=>window.animBusy=false, 300); }
+  };
+  requestAnimationFrame(step);
+ };
+ document.addEventListener("click", e=>{
+  const a = e.target.closest('.nav a[href^="#"], .dots a[href^="#"], .logo[href^="#"]');
+  if (!a) return;
+  const el = document.getElementById(a.getAttribute("href").slice(1));
+  if (!el) return;
+  e.preventDefault();
+  history.replaceState(null,"",a.getAttribute("href"));
+  animTo(el);
+ });
+})();
+
+/* Scorrimento a schermate: rotella, frecce e PagSu/PagGiù portano alla schermata successiva (solo desktop) */
+(()=>{
+ const desk = matchMedia("(min-width:1001px)"), still = matchMedia("(prefers-reduced-motion:reduce)");
+ let lock = false, acc = 0, t;
+ const panels = () => [...document.querySelectorAll(".home,.cover,.sec,.foot")];
+ const go = dir => {
+  const ps = panels(), y = scrollY + 2, h = innerHeight;
+  const cur = ps.reduce((a,p,i)=> p.offsetTop - (p.closest("section")===p?0:0) <= y ? i : a, 0);
+  const p = ps[cur], top = p.getBoundingClientRect().top + scrollY, bottom = top + p.offsetHeight;
+  // tavola più alta dello schermo: prima si scorre al suo interno
+  if (dir>0 && bottom > scrollY + h + 4) return false;
+  if (dir<0 && top < scrollY - 4) return false;
+  const next = ps[Math.min(ps.length-1, Math.max(0, cur+dir))];
+  if (next===p) return true;
+  lock = true;
+  const from = scrollY, to = next.getBoundingClientRect().top + scrollY, dur = still.matches ? 0 : 1100;
+  const ease = x => x<.5 ? 4*x*x*x : 1-Math.pow(-2*x+2,3)/2;   // easeInOutCubic: parte e arriva morbido
+  const root = document.documentElement; root.style.scrollBehavior = "auto";
+  const t0 = performance.now();
+  const step = now => {
+   const k = dur ? Math.min(1,(now-t0)/dur) : 1;
+   scrollTo(0, from + (to-from)*ease(k));
+   if (k<1) requestAnimationFrame(step);
+   else { root.style.scrollBehavior = ""; setTimeout(()=>lock=false, 350); }   // pausa: assorbe l'inerzia del trackpad
+  };
+  requestAnimationFrame(step);
+  return true;
+ };
+ addEventListener("wheel", e=>{
+  if (!desk.matches || e.ctrlKey) return;
+  if (lock || window.animBusy) { e.preventDefault(); return; }
+  acc += e.deltaY; clearTimeout(t); t = setTimeout(()=>acc=0, 200);
+  if (Math.abs(acc) < 30) { e.preventDefault(); return; }
+  if (go(Math.sign(acc))) e.preventDefault();
+  acc = 0;
+ }, {passive:false});
+ addEventListener("keydown", e=>{
+  if (!desk.matches || e.target.closest("input,textarea,select")) return;
+  const d = {ArrowDown:1,PageDown:1," ":1,ArrowUp:-1,PageUp:-1}[e.key];
+  if (!d) return;
+  if (lock || go(d)) e.preventDefault();
+ });
+})();
+}
+</script>
+</body>
+</html>

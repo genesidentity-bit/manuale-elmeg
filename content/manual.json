@@ -1,0 +1,53 @@
+[
+  {
+    "letter": "A",
+    "title": "Piattaforma del brand",
+    "intro": "",
+    "tavole": [
+      {
+        "title": "Nuova tavola",
+        "text": "",
+        "image": "",
+        "download": "",
+        "background": "bianco",
+        "specs": [],
+        "colors": [],
+        "font": ""
+      },
+      {
+        "title": "Nuova tavola",
+        "text": "",
+        "image": "",
+        "download": "",
+        "background": "bianco",
+        "specs": [],
+        "colors": [],
+        "font": ""
+      }
+    ]
+  },
+  {
+    "letter": "B",
+    "title": "Core branding",
+    "intro": "",
+    "tavole": []
+  },
+  {
+    "letter": "C",
+    "title": "Corporate brand",
+    "intro": "Tutte le misure sono in millimetri, i corpi in punti.",
+    "tavole": []
+  },
+  {
+    "letter": "E",
+    "title": "Marcature",
+    "intro": "",
+    "tavole": []
+  },
+  {
+    "letter": "F",
+    "title": "Download",
+    "intro": "",
+    "tavole": []
+  }
+]
