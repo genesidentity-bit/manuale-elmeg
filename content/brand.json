@@ -1,13 +1,15 @@
 {
   "name": "Elmeg",
-  "title": "manuale di identità visiva",
+  "title": "Manuale di identità visiva",
   "primary": "#CF102D",
   "sidebar": "#ebebeb",
   "sidebarText": "#000000",
   "font": "Montserrat",
-  "logo": "",
+  "logo": "uploads/marchio.png",
   "logoNegative": "",
-  "homeBg": "colore",
+  "homeBg": "nero",
   "secondary": "",
-  "coverStyle": "pieno"
+  "coverStyle": "disco",
+  "homeLogo": "positivo",
+  "homeLogoSize": "piccolo"
 }
