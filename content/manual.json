@@ -20,7 +20,18 @@
     "letter": "B",
     "title": "Core branding",
     "intro": "",
-    "tavole": []
+    "tavole": [
+      {
+        "title": "Nuova tavola",
+        "text": "",
+        "image": "",
+        "download": "",
+        "background": "bianco",
+        "specs": [],
+        "colors": [],
+        "font": ""
+      }
+    ]
   },
   {
     "letter": "C",
