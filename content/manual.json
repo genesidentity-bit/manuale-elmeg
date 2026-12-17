@@ -3,18 +3,7 @@
     "letter": "A",
     "title": "Piattaforma del brand",
     "intro": "",
-    "tavole": [
-      {
-        "title": "Nuova tavola",
-        "text": "",
-        "image": "uploads/bandiera-positiva-payoff.jpg",
-        "download": "",
-        "background": "bianco",
-        "specs": [],
-        "colors": [],
-        "font": ""
-      }
-    ]
+    "tavole": []
   },
   {
     "letter": "B",
