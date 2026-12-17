@@ -3,17 +3,11 @@
     "letter": "A",
     "title": "Piattaforma del brand",
     "intro": "",
-    "tavole": []
-  },
-  {
-    "letter": "B",
-    "title": "Core branding",
-    "intro": "",
     "tavole": [
       {
         "title": "Nuova tavola",
         "text": "",
-        "image": "",
+        "image": "uploads/mnd5011.jpg",
         "download": "",
         "background": "bianco",
         "specs": [],
